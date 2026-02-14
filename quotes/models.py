@@ -16,8 +16,9 @@ class Quote(models.Model):
     author = models.ForeignKey(
         QuoteAuthor, on_delete=models.CASCADE, related_name="quotes"
     )
-    tags = models.ForeignKey(
-        Tag, on_delete=models.CASCADE, related_name="quotes"
+    tags = models.ManyToManyField(
+        Tag,
+        related_name="quotes",
     )
 
     text = models.CharField(max_length=1000)
