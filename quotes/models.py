@@ -1,3 +1,24 @@
 from django.db import models
 
-# Create your models here.
+
+class QuoteAuthor(models.Model):
+    name = models.CharField(max_length=300)
+
+    def __str__(self):
+        return self.name
+
+
+class Tag(models.Model):
+    name = models.CharField(max_length=50)
+
+
+class Quote(models.Model):
+    author = models.ForeignKey(
+        QuoteAuthor, on_delete=models.CASCADE, related_name="quotes"
+    )
+    tags = models.ForeignKey(
+        Tag, on_delete=models.CASCADE, related_name="quotes"
+    )
+
+    text = models.CharField(max_length=1000)
+    source = models.CharField(max_length=1000)
