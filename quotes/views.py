@@ -1,4 +1,4 @@
-from typing import Type
+from typing import Type, TypeVar
 
 from django.db.models import Model
 from django.http import Http404
@@ -11,14 +11,16 @@ from rest_framework.views import APIView
 from . import serializers, utils
 from .models import QuoteAuthor, Tag
 
+T = TypeVar("T", bound=Model)
+
 
 def resolve_params(params: str) -> list[str]:
     return [param.strip() for param in params.split(",") if param.strip()]
 
 
 def search_model_with_id_name(
-    model: Type[Model], search_query: str | None
-) -> list[Type[Model]] | None:
+    model: Type[T], search_query: str | None
+) -> list[T] | None:
     """Seperates search_query by comma and tries to first fetch it from the given model
     with id if its a digit, if not then tries to search it in the name of that given model
     then returns a list of model instances fetched using ids, names from that model
