@@ -7,18 +7,18 @@ quote_count: int = Quote.objects.count()
 
 
 def random_quote(
-    tags: Tag | Iterable[Tag] = [],
-    authors: QuoteAuthor | Iterable[QuoteAuthor] = [],
+    tags: Tag | Iterable[Tag] | None = None,
+    authors: QuoteAuthor | Iterable[QuoteAuthor] | None = None,
 ) -> Quote:
     qs = Quote.objects.all()
 
-    if tags != []:
+    if tags is not None:
         if isinstance(tags, Tag):
             qs = qs.filter(tags=tags)
         else:
             qs = qs.filter(tags__in=tags)
 
-    if authors != []:
+    if authors is not None:
         if isinstance(authors, QuoteAuthor):
             qs = qs.filter(author=authors)
         else:
