@@ -2,7 +2,7 @@ from typing import Type, TypeVar
 
 from django.db.models import Model
 from django.http import Http404
-from django.shortcuts import get_object_or_404
+from django.shortcuts import get_object_or_404, render
 from django.views import View
 from rest_framework import request
 from rest_framework.response import Response
@@ -62,7 +62,21 @@ def search_model_with_id_name(
 
 
 class QuoteView(View):
-    pass
+    def get(self, request, *args, **kwargs):
+        tags = request.GET.get("tags")
+        authors = request.GET.get("authors")
+
+        obj_tags = search_model_with_id_name(Tag, tags)
+        obj_authors = search_model_with_id_name(QuoteAuthor, authors)
+
+        rand_quote = serializers.QuoteSerializer(
+            utils.random_quote(obj_tags, obj_authors)
+        )
+
+        print(rand_quote.data)
+        return render(
+            request, "index.html", context={"quote": rand_quote.data}
+        )
 
 
 class QuoteAPIView(APIView):
