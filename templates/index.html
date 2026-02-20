@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Random Quote</title>
+
+  <!-- Google Font (clean sans, very readable) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --text: #111;
+      --muted: #6b7280;
+      --tag-bg: #e0e7ff;
+      --tag-text: #3730a3;
+      --tag-hover-bg: #c7d2fe;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Inter", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 900px;
+      text-align: center;
+    }
+
+    .quote {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 24px;
+    }
+
+    .meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      transition: all 0.15s ease;
+    }
+
+    .tag:hover {
+      background: var(--tag-hover-bg);
+      filter: saturate(1.3);
+    }
+
+    .author {
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .author:hover {
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="quote" class="quote">{{quote.text}}</div>
+
+    <div class="meta">
+      <div id="tags" class="tags">
+        {% for tag in quote.tags %}
+        <a class="tag" href="{% url 'home' %}?tags={{tag.id}}">{{tag.name}}</a>
+        {% endfor %}
+      </div>
+      <a id="author" class="author" href="{% url 'home' %}?authors={{quote.author.id}}">- {{quote.author.name}}</a>
+    </div>
+  </div>
+</body>
+</html>
